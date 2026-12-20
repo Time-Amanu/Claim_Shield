@@ -43,6 +43,9 @@
 
       async function boot() {
         const res = await fetch('./src/App.jsx');
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status} while fetching ./src/App.jsx`);
+        }
         const jsx = await res.text();
         const compiled = window.Babel.transform(jsx, {
           presets: [['react', { runtime: 'classic' }]],
