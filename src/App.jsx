@@ -528,9 +528,8 @@ export default function App() {
               <>
                 <button
                   onClick={() => setActiveView('login')}
-                  className={`px-3.5 py-1.5 rounded text-sm font-medium transition ${
-                    activeView === 'login' ? 'text-[#C89D4C]' : 'text-slate-200 hover:text-white'
-                  }`}
+                  className={`px-3.5 py-1.5 rounded text-sm font-medium transition ${activeView === 'login' ? 'text-[#C89D4C]' : 'text-slate-200 hover:text-white'
+                    }`}
                 >
                   Client Sign In
                 </button>
@@ -578,13 +577,12 @@ export default function App() {
       {toast && (
         <div className="fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] transition-all">
           <div
-            className={`rounded-lg shadow-xl p-3.5 border flex items-start gap-2.5 text-sm font-medium ${
-              toast.type === 'error'
+            className={`rounded-lg shadow-xl p-3.5 border flex items-start gap-2.5 text-sm font-medium ${toast.type === 'error'
                 ? 'bg-red-50 text-red-950 border-red-300'
                 : toast.type === 'info'
-                ? 'bg-[#0B1A30] text-white border-[#C89D4C]/40'
-                : 'bg-emerald-50 text-emerald-950 border-emerald-300'
-            }`}
+                  ? 'bg-[#0B1A30] text-white border-[#C89D4C]/40'
+                  : 'bg-emerald-50 text-emerald-950 border-emerald-300'
+              }`}
           >
             {toast.type === 'error' ? (
               <XCircle className="w-5 h-5 text-[#B91C1C] shrink-0 mt-0.5" />
@@ -727,6 +725,7 @@ export default function App() {
             setAppState={setAppState}
             addNotification={addNotification}
             showToast={showToast}
+            onPreviewDoc={(doc) => setSignedPreviewDoc(doc)}
           />
         )}
 
@@ -1234,14 +1233,14 @@ function RegisterView({ initialTab, users, setAppState, addNotification, showToa
       createdAt: new Date().toISOString(),
       ...(tab === 'attorney'
         ? {
-            attorneyStatus: 'Pending',
-            rejectionReason: '',
-            licenceNumber: licenceNumber.trim(),
-            yearsOfPractice: Number(yearsOfPractice),
-            languages,
-            specializations,
-            licenceDoc,
-          }
+          attorneyStatus: 'Pending',
+          rejectionReason: '',
+          licenceNumber: licenceNumber.trim(),
+          yearsOfPractice: Number(yearsOfPractice),
+          languages,
+          specializations,
+          licenceDoc,
+        }
         : {}),
     };
 
@@ -1324,11 +1323,10 @@ function RegisterView({ initialTab, users, setAppState, addNotification, showToa
             setTab('policyholder');
             setErrors({});
           }}
-          className={`py-3.5 text-sm font-semibold flex items-center justify-center gap-2 border-b-2 transition ${
-            tab === 'policyholder'
+          className={`py-3.5 text-sm font-semibold flex items-center justify-center gap-2 border-b-2 transition ${tab === 'policyholder'
               ? 'border-[#C89D4C] text-[#0B1A30] bg-white'
               : 'border-transparent text-slate-500 hover:text-slate-800'
-          }`}
+            }`}
         >
           <User className="w-4 h-4 text-[#C89D4C]" />
           Policyholder
@@ -1339,11 +1337,10 @@ function RegisterView({ initialTab, users, setAppState, addNotification, showToa
             setTab('attorney');
             setErrors({});
           }}
-          className={`py-3.5 text-sm font-semibold flex items-center justify-center gap-2 border-b-2 transition ${
-            tab === 'attorney'
+          className={`py-3.5 text-sm font-semibold flex items-center justify-center gap-2 border-b-2 transition ${tab === 'attorney'
               ? 'border-[#C89D4C] text-[#0B1A30] bg-white'
               : 'border-transparent text-slate-500 hover:text-slate-800'
-          }`}
+            }`}
         >
           <Briefcase className="w-4 h-4 text-[#C89D4C]" />
           Independent Attorney
@@ -1359,9 +1356,8 @@ function RegisterView({ initialTab, users, setAppState, addNotification, showToa
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
               placeholder={tab === 'attorney' ? 'e.g., Selamawit Tadesse' : 'e.g., Abebe Bikila'}
-              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${
-                errors.fullName ? 'border-[#B91C1C] bg-red-50/30' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-              }`}
+              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${errors.fullName ? 'border-[#B91C1C] bg-red-50/30' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                }`}
             />
             {errors.fullName && <p className="text-xs text-[#B91C1C] mt-1">{errors.fullName}</p>}
           </div>
@@ -1374,9 +1370,8 @@ function RegisterView({ initialTab, users, setAppState, addNotification, showToa
               onChange={(e) => setPhone(e.target.value)}
               placeholder="0911223344"
               maxLength={10}
-              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${
-                errors.phone ? 'border-[#B91C1C] bg-red-50/30' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-              }`}
+              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${errors.phone ? 'border-[#B91C1C] bg-red-50/30' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                }`}
             />
             {errors.phone && <p className="text-xs text-[#B91C1C] mt-1">{errors.phone}</p>}
           </div>
@@ -1390,9 +1385,8 @@ function RegisterView({ initialTab, users, setAppState, addNotification, showToa
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@example.et"
-              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${
-                errors.email ? 'border-[#B91C1C] bg-red-50/30' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-              }`}
+              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${errors.email ? 'border-[#B91C1C] bg-red-50/30' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                }`}
             />
             {errors.email && <p className="text-xs text-[#B91C1C] mt-1">{errors.email}</p>}
           </div>
@@ -1404,9 +1398,8 @@ function RegisterView({ initialTab, users, setAppState, addNotification, showToa
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 8 chars, letters + numbers"
-              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${
-                errors.password ? 'border-[#B91C1C] bg-red-50/30' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-              }`}
+              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${errors.password ? 'border-[#B91C1C] bg-red-50/30' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                }`}
             />
             {errors.password && <p className="text-xs text-[#B91C1C] mt-1">{errors.password}</p>}
           </div>
@@ -1422,9 +1415,8 @@ function RegisterView({ initialTab, users, setAppState, addNotification, showToa
                   value={licenceNumber}
                   onChange={(e) => setLicenceNumber(e.target.value)}
                   placeholder="e.g., MOJ-4482"
-                  className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${
-                    errors.licenceNumber ? 'border-[#B91C1C] bg-red-50/30' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-                  }`}
+                  className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${errors.licenceNumber ? 'border-[#B91C1C] bg-red-50/30' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                    }`}
                 />
                 {errors.licenceNumber && <p className="text-xs text-[#B91C1C] mt-1">{errors.licenceNumber}</p>}
               </div>
@@ -1438,9 +1430,8 @@ function RegisterView({ initialTab, users, setAppState, addNotification, showToa
                   value={yearsOfPractice}
                   onChange={(e) => setYearsOfPractice(e.target.value)}
                   placeholder="e.g., 6"
-                  className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${
-                    errors.yearsOfPractice ? 'border-[#B91C1C] bg-red-50/30' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-                  }`}
+                  className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${errors.yearsOfPractice ? 'border-[#B91C1C] bg-red-50/30' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                    }`}
                 />
                 {errors.yearsOfPractice && <p className="text-xs text-[#B91C1C] mt-1">{errors.yearsOfPractice}</p>}
               </div>
@@ -1454,11 +1445,10 @@ function RegisterView({ initialTab, users, setAppState, addNotification, showToa
                     key={lang}
                     type="button"
                     onClick={() => toggleItem(languages, setLanguages, lang)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
-                      languages.includes(lang)
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${languages.includes(lang)
                         ? 'bg-[#0B1A30] text-white border-[#0B1A30]'
                         : 'bg-white text-slate-700 border-[#D8D4CA] hover:bg-[#FAF9F6]'
-                    }`}
+                      }`}
                   >
                     {lang}
                   </button>
@@ -1475,11 +1465,10 @@ function RegisterView({ initialTab, users, setAppState, addNotification, showToa
                 {ATTORNEY_SPECIALIZATIONS.map((spec) => (
                   <label
                     key={spec}
-                    className={`flex items-center gap-2 p-2.5 rounded-lg border text-xs font-medium cursor-pointer transition ${
-                      specializations.includes(spec)
+                    className={`flex items-center gap-2 p-2.5 rounded-lg border text-xs font-medium cursor-pointer transition ${specializations.includes(spec)
                         ? 'bg-[#FAF9F6] border-[#C89D4C] text-[#0B1A30]'
                         : 'bg-white border-[#E5E2DA] text-slate-700 hover:bg-[#FAF9F6]'
-                    }`}
+                      }`}
                   >
                     <input
                       type="checkbox"
@@ -1647,11 +1636,10 @@ function PolicyholderDashboard({ user, disputes, onStartNew, onResumeDraft, onVi
                         {d.caseId || `DRAFT-${d.id.slice(-4).toUpperCase()}`}
                       </span>
                       <span
-                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
-                          d.status === 'Submitted'
+                        className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${d.status === 'Submitted'
                             ? 'bg-emerald-50 text-[#0D7A5F] border border-emerald-200'
                             : 'bg-amber-50 text-[#B45309] border border-amber-200'
-                        }`}
+                          }`}
                       >
                         {d.status}
                       </span>
@@ -1961,14 +1949,14 @@ function DisputeWizard({
       disputes: prev.disputes.map((d) =>
         d.id === dispute.id
           ? {
-              ...d,
-              ...form,
-              caseId: finalId,
-              status: 'Submitted',
-              urgent: isUrgent,
-              submittedAt: nowIso,
-              updatedAt: nowIso,
-            }
+            ...d,
+            ...form,
+            caseId: finalId,
+            status: 'Submitted',
+            urgent: isUrgent,
+            submittedAt: nowIso,
+            updatedAt: nowIso,
+          }
           : d
       ),
     }));
@@ -2095,13 +2083,12 @@ function DisputeWizard({
           ].map((s) => (
             <div
               key={s.num}
-              className={`p-2.5 rounded-lg border text-center transition ${
-                step === s.num
+              className={`p-2.5 rounded-lg border text-center transition ${step === s.num
                   ? 'bg-[#0B1A30] text-white border-[#0B1A30]'
                   : step > s.num
-                  ? 'bg-emerald-50 text-[#0D7A5F] border-emerald-200'
-                  : 'bg-[#FAF9F6] text-slate-500 border-[#E5E2DA]'
-              }`}
+                    ? 'bg-emerald-50 text-[#0D7A5F] border-emerald-200'
+                    : 'bg-[#FAF9F6] text-slate-500 border-[#E5E2DA]'
+                }`}
             >
               <div className={`text-[10px] uppercase font-bold ${step === s.num ? 'text-[#C89D4C]' : 'opacity-75'}`}>
                 {s.sub}
@@ -2138,9 +2125,8 @@ function DisputeWizard({
               <select
                 value={form.insurer}
                 onChange={(e) => setForm({ ...form, insurer: e.target.value })}
-                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm bg-white outline-none ${
-                  step1Errors.insurer ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-                }`}
+                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm bg-white outline-none ${step1Errors.insurer ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                  }`}
               >
                 <option value="">-- Select Insurer --</option>
                 {ETHIOPIAN_INSURERS.map((ins) => (
@@ -2161,9 +2147,8 @@ function DisputeWizard({
                 value={form.policyNumber}
                 onChange={(e) => setForm({ ...form, policyNumber: e.target.value })}
                 placeholder="e.g., NIB-MTR-88412"
-                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${
-                  step1Errors.policyNumber ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-                }`}
+                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${step1Errors.policyNumber ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                  }`}
               />
               {step1Errors.policyNumber && <p className="text-xs text-[#B91C1C] mt-1">{step1Errors.policyNumber}</p>}
             </div>
@@ -2178,9 +2163,8 @@ function DisputeWizard({
                 type="date"
                 value={form.incidentDate}
                 onChange={(e) => setForm({ ...form, incidentDate: e.target.value })}
-                className={`w-full px-3 py-2.5 rounded-lg border text-sm outline-none ${
-                  step1Errors.incidentDate ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-                }`}
+                className={`w-full px-3 py-2.5 rounded-lg border text-sm outline-none ${step1Errors.incidentDate ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                  }`}
               />
               {step1Errors.incidentDate && <p className="text-xs text-[#B91C1C] mt-1">{step1Errors.incidentDate}</p>}
             </div>
@@ -2193,9 +2177,8 @@ function DisputeWizard({
                 type="date"
                 value={form.denialDate}
                 onChange={(e) => setForm({ ...form, denialDate: e.target.value })}
-                className={`w-full px-3 py-2.5 rounded-lg border text-sm outline-none ${
-                  step1Errors.denialDate ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-                }`}
+                className={`w-full px-3 py-2.5 rounded-lg border text-sm outline-none ${step1Errors.denialDate ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                  }`}
               />
               {step1Errors.denialDate && <p className="text-xs text-[#B91C1C] mt-1">{step1Errors.denialDate}</p>}
             </div>
@@ -2208,9 +2191,8 @@ function DisputeWizard({
                 type="date"
                 value={form.appealDeadline}
                 onChange={(e) => setForm({ ...form, appealDeadline: e.target.value })}
-                className={`w-full px-3 py-2.5 rounded-lg border text-sm outline-none ${
-                  step1Errors.appealDeadline ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-                }`}
+                className={`w-full px-3 py-2.5 rounded-lg border text-sm outline-none ${step1Errors.appealDeadline ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                  }`}
               />
               {step1Errors.appealDeadline && <p className="text-xs text-[#B91C1C] mt-1">{step1Errors.appealDeadline}</p>}
             </div>
@@ -2227,9 +2209,8 @@ function DisputeWizard({
                 value={form.claimedAmount}
                 onChange={(e) => setForm({ ...form, claimedAmount: e.target.value })}
                 placeholder="e.g., 85000"
-                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${
-                  step1Errors.claimedAmount ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-                }`}
+                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${step1Errors.claimedAmount ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                  }`}
               />
               {step1Errors.claimedAmount && <p className="text-xs text-[#B91C1C] mt-1">{step1Errors.claimedAmount}</p>}
             </div>
@@ -2244,9 +2225,8 @@ function DisputeWizard({
                 value={form.offeredAmount}
                 onChange={(e) => setForm({ ...form, offeredAmount: e.target.value })}
                 placeholder="0 if fully denied"
-                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${
-                  step1Errors.offeredAmount ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-                }`}
+                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${step1Errors.offeredAmount ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                  }`}
               />
               {step1Errors.offeredAmount && <p className="text-xs text-[#B91C1C] mt-1">{step1Errors.offeredAmount}</p>}
             </div>
@@ -2258,9 +2238,8 @@ function DisputeWizard({
                 Incident & Denial Summary (≥20 chars) *
               </label>
               <span
-                className={`text-xs font-mono ${
-                  form.description.trim().length >= 20 ? 'text-[#0D7A5F]' : 'text-slate-500'
-                }`}
+                className={`text-xs font-mono ${form.description.trim().length >= 20 ? 'text-[#0D7A5F]' : 'text-slate-500'
+                  }`}
               >
                 {form.description.trim().length} / 20 min
               </span>
@@ -2270,9 +2249,8 @@ function DisputeWizard({
               value={form.description}
               onChange={(e) => setForm({ ...form, description: e.target.value })}
               placeholder="Summarize what happened, the insurer's stated reason for denial/underpayment, and any key evidence..."
-              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${
-                step1Errors.description ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
-              }`}
+              className={`w-full px-3.5 py-2.5 rounded-lg border text-sm outline-none ${step1Errors.description ? 'border-[#B91C1C]' : 'border-[#D8D4CA] focus:border-[#0B1A30]'
+                }`}
             />
             {step1Errors.description && <p className="text-xs text-[#B91C1C] mt-1">{step1Errors.description}</p>}
           </div>
@@ -2712,21 +2690,39 @@ function CaseDetailView({ dispute, onBack, onPreviewDoc }) {
   );
 }
 
+// Helper to build a preview payload for an attorney's MOJ licence document
+function buildLicencePreviewDoc(attorney) {
+  if (!attorney?.licenceDoc) return null;
+  return {
+    ...attorney.licenceDoc,
+    isDemoLicence: true,
+    holderName: attorney.fullName,
+    licenceNumber: attorney.licenceNumber,
+    yearsOfPractice: attorney.yearsOfPractice,
+    languages: attorney.languages || [],
+    specializations: attorney.specializations || [],
+    attorneyStatus: attorney.attorneyStatus,
+    email: attorney.email,
+    phone: attorney.phone,
+  };
+}
+
 // ============================================================================
 // ATTORNEY PORTAL HOME (US-02 STATUS: PENDING / REJECTED / VERIFIED)
 // ============================================================================
 function AttorneyHomeView({ user, onPreviewDoc }) {
+  const licencePreview = buildLicencePreviewDoc(user);
+
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="bg-white rounded-xl border border-[#E5E2DA] shadow-sm overflow-hidden">
         <div
-          className={`p-6 sm:p-7 text-white border-b border-white/10 ${
-            user.attorneyStatus === 'Verified'
+          className={`p-6 sm:p-7 text-white border-b border-white/10 ${user.attorneyStatus === 'Verified'
               ? 'bg-[#0D7A5F]'
               : user.attorneyStatus === 'Rejected'
-              ? 'bg-[#B91C1C]'
-              : 'bg-[#0B1A30]'
-          }`}
+                ? 'bg-[#B91C1C]'
+                : 'bg-[#0B1A30]'
+            }`}
         >
           <div className="flex items-center gap-3.5">
             {user.attorneyStatus === 'Verified' ? (
@@ -2744,8 +2740,8 @@ function AttorneyHomeView({ user, onPreviewDoc }) {
                 {user.attorneyStatus === 'Verified'
                   ? 'Verified Attorney — Ready for Sprint 2 Matching'
                   : user.attorneyStatus === 'Rejected'
-                  ? 'Application Rejected'
-                  : 'Pending Ministry of Justice Licence Verification'}
+                    ? 'Application Rejected'
+                    : 'Pending Ministry of Justice Licence Verification'}
               </h1>
             </div>
           </div>
@@ -2791,22 +2787,28 @@ function AttorneyHomeView({ user, onPreviewDoc }) {
             </div>
           </div>
 
-          {user.licenceDoc && (
-            <div className="pt-2 flex items-center justify-between p-3.5 rounded-lg border border-[#E5E2DA] bg-white">
-              <div className="flex items-center gap-2.5">
-                <FileCheck className="w-5 h-5 text-[#C89D4C]" />
-                <div>
-                  <div className="text-xs font-bold text-[#0B1A30]">{user.licenceDoc.fileName}</div>
-                  <div className="text-[11px] text-slate-500">Uploaded Licence Copy</div>
+          {licencePreview && (
+            <button
+              type="button"
+              onClick={() => onPreviewDoc(licencePreview)}
+              className="w-full text-left mt-2 flex items-center justify-between gap-3 p-3.5 rounded-lg border border-[#D8D4CA] bg-white hover:border-[#C89D4C] hover:bg-[#FAF9F6] transition group cursor-pointer"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <FileCheck className="w-5 h-5 text-[#C89D4C] shrink-0" />
+                <div className="min-w-0">
+                  <div className="text-xs font-bold text-[#0B1A30] truncate group-hover:underline">
+                    {licencePreview.fileName}
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    {formatBytes(licencePreview.fileSize)} · Uploaded Licence Copy (Click to preview)
+                  </div>
                 </div>
               </div>
-              <button
-                onClick={() => onPreviewDoc(user.licenceDoc)}
-                className="text-xs font-semibold text-[#0B1A30] hover:text-[#C89D4C] underline"
-              >
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#FAF9F6] border border-[#D8D4CA] group-hover:border-[#0B1A30] text-xs font-semibold text-[#0B1A30] shrink-0">
+                <Eye className="w-3.5 h-3.5 text-[#C89D4C]" />
                 Preview Licence
-              </button>
-            </div>
+              </span>
+            </button>
           )}
         </div>
       </div>
@@ -2817,7 +2819,7 @@ function AttorneyHomeView({ user, onPreviewDoc }) {
 // ============================================================================
 // UI-12: ADMIN ATTORNEY VERIFICATION & METADATA-ONLY CASES OVERVIEW (US-03)
 // ============================================================================
-function AdminVerificationView({ users, disputes, setAppState, addNotification, showToast }) {
+function AdminVerificationView({ users, disputes, setAppState, addNotification, showToast, onPreviewDoc }) {
   const [adminTab, setAdminTab] = useState('attorneys');
   const [statusFilter, setStatusFilter] = useState('All');
   const [selectedAttorneyId, setSelectedAttorneyId] = useState(null);
@@ -2847,10 +2849,10 @@ function AdminVerificationView({ users, disputes, setAppState, addNotification, 
       users: prev.users.map((u) =>
         u.id === attorney.id
           ? {
-              ...u,
-              attorneyStatus: decision,
-              rejectionReason: decision === 'Rejected' ? rejectReason.trim() : '',
-            }
+            ...u,
+            attorneyStatus: decision,
+            rejectionReason: decision === 'Rejected' ? rejectReason.trim() : '',
+          }
           : u
       ),
     }));
@@ -2887,17 +2889,15 @@ function AdminVerificationView({ users, disputes, setAppState, addNotification, 
         <div className="inline-flex rounded-lg border border-[#D8D4CA] bg-white p-1">
           <button
             onClick={() => setAdminTab('attorneys')}
-            className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition ${
-              adminTab === 'attorneys' ? 'bg-[#0B1A30] text-white' : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition ${adminTab === 'attorneys' ? 'bg-[#0B1A30] text-white' : 'text-slate-600 hover:text-slate-900'
+              }`}
           >
             Attorney Verification ({attorneys.length})
           </button>
           <button
             onClick={() => setAdminTab('cases')}
-            className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition ${
-              adminTab === 'cases' ? 'bg-[#0B1A30] text-white' : 'text-slate-600 hover:text-slate-900'
-            }`}
+            className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition ${adminTab === 'cases' ? 'bg-[#0B1A30] text-white' : 'text-slate-600 hover:text-slate-900'
+              }`}
           >
             Cases Overview (Metadata Only)
           </button>
@@ -2914,11 +2914,10 @@ function AdminVerificationView({ users, disputes, setAppState, addNotification, 
                   <button
                     key={st}
                     onClick={() => setStatusFilter(st)}
-                    className={`px-2.5 py-1 rounded text-xs font-semibold transition ${
-                      statusFilter === st
+                    className={`px-2.5 py-1 rounded text-xs font-semibold transition ${statusFilter === st
                         ? 'bg-[#0B1A30] text-white'
                         : 'bg-white border border-[#D8D4CA] text-slate-600 hover:bg-slate-50'
-                    }`}
+                      }`}
                   >
                     {st}
                   </button>
@@ -2938,9 +2937,8 @@ function AdminVerificationView({ users, disputes, setAppState, addNotification, 
                       setRejectError('');
                       setRejectReason('');
                     }}
-                    className={`w-full text-left p-4 flex items-center justify-between gap-3 transition ${
-                      selectedAttorney?.id === att.id ? 'bg-[#FAF9F6] border-l-2 border-l-[#C89D4C]' : 'hover:bg-[#FAF9F6]/60'
-                    }`}
+                    className={`w-full text-left p-4 flex items-center justify-between gap-3 transition ${selectedAttorney?.id === att.id ? 'bg-[#FAF9F6] border-l-2 border-l-[#C89D4C]' : 'hover:bg-[#FAF9F6]/60'
+                      }`}
                   >
                     <div>
                       <div className="font-bold text-sm text-[#0B1A30]">{att.fullName}</div>
@@ -2949,13 +2947,12 @@ function AdminVerificationView({ users, disputes, setAppState, addNotification, 
                       </div>
                     </div>
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 ${
-                        att.attorneyStatus === 'Verified'
+                      className={`px-2.5 py-0.5 rounded-full text-xs font-bold shrink-0 ${att.attorneyStatus === 'Verified'
                           ? 'bg-emerald-50 text-[#0D7A5F] border border-emerald-200'
                           : att.attorneyStatus === 'Rejected'
-                          ? 'bg-red-50 text-[#B91C1C] border border-red-200'
-                          : 'bg-amber-50 text-[#B45309] border border-amber-200'
-                      }`}
+                            ? 'bg-red-50 text-[#B91C1C] border border-red-200'
+                            : 'bg-amber-50 text-[#B45309] border border-amber-200'
+                        }`}
                     >
                       {att.attorneyStatus}
                     </span>
@@ -2987,25 +2984,36 @@ function AdminVerificationView({ users, disputes, setAppState, addNotification, 
                   </div>
                 </div>
 
-                <div className="rounded-xl border border-[#D8D4CA] bg-[#FAF9F6] p-4 space-y-2">
-                  <div className="flex items-center justify-between text-xs font-semibold text-[#0B1A30]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <FileText className="w-4 h-4 text-[#C89D4C]" />
-                      {selectedAttorney.licenceDoc?.fileName || 'Licence Document'}
+                <button
+                  type="button"
+                  disabled={!selectedAttorney.licenceDoc}
+                  onClick={() => {
+                    const previewDoc = buildLicencePreviewDoc(selectedAttorney);
+                    if (previewDoc) onPreviewDoc(previewDoc);
+                  }}
+                  className="w-full text-left rounded-xl border border-[#D8D4CA] hover:border-[#C89D4C] bg-[#FAF9F6] p-4 space-y-2 transition group cursor-pointer disabled:cursor-not-allowed disabled:opacity-70"
+                  title="Click to open full licence preview"
+                >
+                  <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[#0B1A30]">
+                    <span className="inline-flex items-center gap-1.5 min-w-0">
+                      <FileText className="w-4 h-4 text-[#C89D4C] shrink-0" />
+                      <span className="truncate group-hover:underline">
+                        {selectedAttorney.licenceDoc?.fileName || 'Licence Document'}
+                      </span>
                     </span>
-                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-[#0D7A5F] border border-emerald-200">
+                    <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-[#0D7A5F] border border-emerald-200 shrink-0">
                       AES-256
                     </span>
                   </div>
                   {selectedAttorney.licenceDoc?.dataUrl &&
-                  selectedAttorney.licenceDoc.fileType?.startsWith('image/') ? (
+                    selectedAttorney.licenceDoc.fileType?.startsWith('image/') ? (
                     <img
                       src={selectedAttorney.licenceDoc.dataUrl}
                       alt="MOJ Licence Preview"
                       className="w-full h-40 object-contain rounded border bg-white"
                     />
                   ) : (
-                    <div className="bg-white rounded-lg border border-[#E5E2DA] p-4 text-center space-y-1.5">
+                    <div className="bg-white rounded-lg border border-[#E5E2DA] group-hover:border-[#C89D4C]/60 p-4 text-center space-y-1.5 transition">
                       <Scale className="w-8 h-8 text-[#C89D4C] mx-auto" />
                       <div className="text-xs font-bold text-[#0B1A30]">
                         Federal Ministry of Justice — Ethiopia
@@ -3014,11 +3022,15 @@ function AdminVerificationView({ users, disputes, setAppState, addNotification, 
                         Advocate Practice Licence: <strong>{selectedAttorney.licenceNumber}</strong>
                       </div>
                       <div className="text-[11px] text-slate-500">
-                        Holder: {selectedAttorney.fullName} · Verified PDF Preview
+                        Holder: {selectedAttorney.fullName}
                       </div>
                     </div>
                   )}
-                </div>
+                  <div className="flex items-center justify-center gap-1.5 pt-1 text-[11px] font-semibold text-[#0B1A30] group-hover:text-[#B58938]">
+                    <Eye className="w-3.5 h-3.5 text-[#C89D4C]" />
+                    <span>Click to open demo licence document</span>
+                  </div>
+                </button>
 
                 <div className="space-y-3 pt-2 border-t border-[#E5E2DA]">
                   <button
@@ -3083,11 +3095,10 @@ function AdminVerificationView({ users, disputes, setAppState, addNotification, 
                     <td className="px-4 py-3 font-medium text-slate-800">{d.insurer || '—'}</td>
                     <td className="px-4 py-3">
                       <span
-                        className={`px-2 py-0.5 rounded-full font-semibold ${
-                          d.status === 'Submitted'
+                        className={`px-2 py-0.5 rounded-full font-semibold ${d.status === 'Submitted'
                             ? 'bg-emerald-50 text-[#0D7A5F] border border-emerald-200'
                             : 'bg-amber-50 text-[#B45309] border border-amber-200'
-                        }`}
+                          }`}
                       >
                         {d.status}
                       </span>
@@ -3176,17 +3187,15 @@ function NotificationsInboxModal({ notifications, onClose, onMarkAllRead, onVeri
             notifications.map((n) => (
               <div
                 key={n.id}
-                className={`p-4 rounded-xl border bg-white shadow-sm ${
-                  n.read ? 'border-[#E5E2DA]' : 'border-[#C89D4C] ring-1 ring-[#C89D4C]/25'
-                }`}
+                className={`p-4 rounded-xl border bg-white shadow-sm ${n.read ? 'border-[#E5E2DA]' : 'border-[#C89D4C] ring-1 ring-[#C89D4C]/25'
+                  }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span
-                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                      n.channel === 'SMS'
+                    className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold uppercase ${n.channel === 'SMS'
                         ? 'bg-emerald-50 text-[#0D7A5F] border border-emerald-200'
                         : 'bg-[#FAF9F6] text-[#0B1A30] border border-[#D8D4CA]'
-                    }`}
+                      }`}
                   >
                     {n.channel === 'SMS' ? <MessageSquare className="w-3 h-3" /> : <Mail className="w-3 h-3" />}
                     {n.channel}
@@ -3230,6 +3239,115 @@ function NotificationsInboxModal({ notifications, onClose, onMarkAllRead, onVeri
 // ============================================================================
 // MODAL: 15-MINUTE EXPIRING SIGNED URL PREVIEW (US-05)
 // ============================================================================
+function DemoMojLicencePreview({ doc }) {
+  const uploadedYear = doc.uploadedAt ? new Date(doc.uploadedAt).getFullYear() : 2026;
+  const statusBadge =
+    doc.attorneyStatus === 'Verified'
+      ? { label: 'Verified Active', cls: 'bg-emerald-50 text-[#0D7A5F] border-emerald-200' }
+      : doc.attorneyStatus === 'Rejected'
+        ? { label: 'Rejected', cls: 'bg-red-50 text-[#B91C1C] border-red-200' }
+        : { label: 'Pending Review', cls: 'bg-amber-50 text-[#B45309] border-amber-200' };
+
+  return (
+    <div className="relative bg-[#FFFEFB] border-2 border-[#0B1A30] rounded-lg p-1.5 shadow-inner overflow-hidden">
+      <div className="relative border border-[#C89D4C] rounded px-5 py-6 sm:px-7 sm:py-7 space-y-5">
+        {/* Diagonal DEMO Watermark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 flex items-center justify-center overflow-hidden"
+        >
+          <span className="-rotate-[24deg] text-4xl sm:text-5xl font-serif font-bold tracking-[0.22em] text-[#C89D4C]/15 uppercase whitespace-nowrap">
+            Demo Specimen
+          </span>
+        </div>
+
+        {/* Document Header */}
+        <div className="relative text-center border-b border-[#E5E2DA] pb-4 space-y-1.5">
+          <div className="w-12 h-12 rounded-full bg-[#0B1A30] border-2 border-[#C89D4C] flex items-center justify-center mx-auto">
+            <Scale className="w-6 h-6 text-[#C89D4C]" />
+          </div>
+          <div className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#C89D4C]">
+            Federal Democratic Republic of Ethiopia
+          </div>
+          <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0B1A30] leading-tight">
+            Ministry of Justice — Advocate Practice Licence
+          </h3>
+          <div className="text-[11px] text-slate-500">
+            Federal Courts Representation Certificate · Motor &amp; Commercial Insurance Practice
+          </div>
+        </div>
+
+        {/* Licence Details Grid */}
+        <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="p-3 rounded bg-[#FAF9F6] border border-[#E5E2DA]">
+            <div className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Advocate Full Name</div>
+            <div className="font-serif text-sm font-bold text-[#0B1A30] mt-0.5">{doc.holderName || 'Advocate Name'}</div>
+          </div>
+          <div className="p-3 rounded bg-[#FAF9F6] border border-[#E5E2DA]">
+            <div className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Licence / Registration No.</div>
+            <div className="font-mono text-sm font-bold text-[#0B1A30] mt-0.5">{doc.licenceNumber || 'MOJ-DEMO'}</div>
+          </div>
+          <div className="p-3 rounded bg-[#FAF9F6] border border-[#E5E2DA]">
+            <div className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Years of Practice</div>
+            <div className="font-semibold text-[#0B1A30] mt-0.5">{doc.yearsOfPractice ?? '—'} Years (Good Standing)</div>
+          </div>
+          <div className="p-3 rounded bg-[#FAF9F6] border border-[#E5E2DA]">
+            <div className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Validity Period</div>
+            <div className="font-semibold text-[#0B1A30] mt-0.5">Jan {uploadedYear} – Dec {uploadedYear + 1}</div>
+          </div>
+          <div className="p-3 rounded bg-[#FAF9F6] border border-[#E5E2DA]">
+            <div className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Working Languages</div>
+            <div className="font-semibold text-[#0B1A30] mt-0.5">{(doc.languages || []).join(', ') || 'Amharic, English'}</div>
+          </div>
+          <div className="p-3 rounded bg-[#FAF9F6] border border-[#E5E2DA]">
+            <div className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Verification Status</div>
+            <span className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold border ${statusBadge.cls}`}>
+              {statusBadge.label}
+            </span>
+          </div>
+        </div>
+
+        {/* Practice Scope */}
+        <div className="relative p-3 rounded bg-[#FAF9F6] border border-[#E5E2DA] text-xs space-y-1">
+          <div className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+            Authorized Specializations &amp; Contact
+          </div>
+          <div className="font-semibold text-[#0B1A30]">
+            {(doc.specializations || []).join(' · ') || 'Motor Insurance Disputes'}
+          </div>
+          {(doc.email || doc.phone) && (
+            <div className="text-[11px] text-slate-500">
+              {doc.email}{doc.email && doc.phone ? ' · ' : ''}{doc.phone}
+            </div>
+          )}
+        </div>
+
+        {/* Certification Footer & Seal */}
+        <div className="relative flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-3 border-t border-[#E5E2DA]">
+          <div className="text-[11px] text-slate-600 leading-relaxed max-w-sm">
+            This specimen certifies that the named advocate is recorded in the Federal Advocacy Registry for demo review purposes within ClaimShield.
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <div className="text-right">
+              <div className="font-serif italic text-sm font-semibold text-[#0B1A30]">Registrar Office</div>
+              <div className="text-[10px] text-slate-500 uppercase tracking-wider">Licensing Directorate</div>
+            </div>
+            <div className="w-14 h-14 rounded-full border-2 border-dashed border-[#C89D4C] bg-[#C89D4C]/10 flex flex-col items-center justify-center text-center leading-none">
+              <Award className="w-4 h-4 text-[#B58938] mb-0.5" />
+              <span className="text-[8px] font-bold uppercase text-[#0B1A30]">MOJ</span>
+              <span className="text-[7px] font-semibold uppercase text-[#B58938]">Sample</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative text-center text-[10px] text-slate-400 font-mono">
+          REF: ET-MOJ-{doc.licenceNumber || 'DEMO'} · FILE: {doc.fileName} ({formatBytes(doc.fileSize)}) · DEMO DOCUMENT ONLY
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function SignedUrlPreviewModal({ doc, onClose }) {
   const [secondsLeft, setSecondsLeft] = useState(15 * 60);
   const tokenRef = useRef(Math.random().toString(36).slice(2, 12));
@@ -3241,11 +3359,12 @@ function SignedUrlPreviewModal({ doc, onClose }) {
 
   const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
   const ss = String(secondsLeft % 60).padStart(2, '0');
+  const isWide = Boolean(doc.isDemoLicence || (doc.dataUrl && doc.fileType === 'application/pdf'));
 
   return (
     <div className="fixed inset-0 z-50 bg-[#0B1A30]/70 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-xl shadow-2xl max-w-lg w-full overflow-hidden border border-[#E5E2DA]">
-        <div className="px-5 py-3.5 bg-[#0B1A30] text-white flex items-center justify-between">
+      <div className={`bg-white rounded-xl shadow-2xl ${isWide ? 'max-w-2xl' : 'max-w-lg'} w-full max-h-[90vh] flex flex-col overflow-hidden border border-[#E5E2DA]`}>
+        <div className="px-5 py-3.5 bg-[#0B1A30] text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2 min-w-0">
             <Lock className="w-4 h-4 text-[#C89D4C] shrink-0" />
             <span className="font-bold text-sm truncate">{doc.fileName}</span>
@@ -3255,7 +3374,7 @@ function SignedUrlPreviewModal({ doc, onClose }) {
           </button>
         </div>
 
-        <div className="p-5 space-y-4">
+        <div className="p-5 space-y-4 overflow-y-auto">
           <div className="p-3 rounded-lg bg-[#FAF9F6] border border-[#E5E2DA] text-xs space-y-1">
             <div className="flex items-center justify-between">
               <span className="font-bold text-[#0B1A30]">Temporary Signed URL (AES-256)</span>
@@ -3267,7 +3386,15 @@ function SignedUrlPreviewModal({ doc, onClose }) {
           </div>
 
           {doc.dataUrl && doc.fileType?.startsWith('image/') ? (
-            <img src={doc.dataUrl} alt={doc.fileName} className="w-full max-h-64 object-contain rounded-lg border bg-[#FAF9F6]" />
+            <img src={doc.dataUrl} alt={doc.fileName} className="w-full max-h-96 object-contain rounded-lg border bg-[#FAF9F6]" />
+          ) : doc.dataUrl && doc.fileType === 'application/pdf' ? (
+            <iframe
+              src={doc.dataUrl}
+              title={doc.fileName}
+              className="w-full h-96 rounded-lg border border-[#E5E2DA] bg-white"
+            />
+          ) : doc.isDemoLicence ? (
+            <DemoMojLicencePreview doc={doc} />
           ) : (
             <div className="p-8 rounded-xl border-2 border-dashed border-[#D8D4CA] bg-[#FAF9F6] text-center space-y-2">
               <FileText className="w-10 h-10 text-[#C89D4C] mx-auto" />
